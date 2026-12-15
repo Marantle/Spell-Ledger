@@ -1,0 +1,3 @@
+<Bindings>
+    <Binding name="SPELLLEDGER_TOGGLE" header="SPELLLEDGER" category="ADDONS">SpellLedger_Toggle()</Binding>
+</Bindings>
