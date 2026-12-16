@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.1
+- Hotfixes on Forever build 1.60.1.71427 changed 13 spells and talents (Warrior 3, Paladin 4, Priest 3, Shaman 3).
+
 ## 0.2.0
 - Each login reads your spellbook and checks it against the last time. A spell whose tooltip changed, a new spell or one that's gone shows up under "Seen in game". You'll find it in the login window, under Show latest news and at the top of the list.
 - Numbers only count when your gear and spell power are the same as last time. Otherwise only the words are checked. After a level up or a talent change nothing is checked that one login.
