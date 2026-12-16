@@ -32,11 +32,13 @@ local function showChange(change)
         )
     end
     -- every change of this spell, the newest first
-    for i = #SL.CHANGES, 1, -1 do
-        local c = SL.CHANGES[i]
-        if c.name == change.name and SL.IsFor(c, class) then
+    local list = change.seen and SL.SeenChanges() or SL.CHANGES
+    for i = #list, 1, -1 do
+        local c = list[i]
+        if c.name == change.name and (c.seen or SL.IsFor(c, class)) then
+            local from = c.seen and "Seen in game" or (c.hotfix and "Hotfix on build " or "Build ") .. c.build
             page:Text("QuestFont_Large", SL.Day(c), 14)
-            page:Text("QuestFontNormalSmall", (c.hotfix and "Hotfix on build " or "Build ") .. c.build, 2)
+            page:Text("QuestFontNormalSmall", from, 2)
             page:Lines(c)
         end
     end
@@ -56,7 +58,12 @@ local function refresh()
             local key = change.day .. change.build .. (change.hotfix and "h" or "")
             local group = byKey[key]
             if not group then
-                group = { key = key, change = change, spells = {} }
+                group = {
+                    key = key,
+                    change = change,
+                    label = SL.Day(change) .. (change.hotfix and ", hotfix" or ""),
+                    spells = {},
+                }
                 byKey[key] = group
                 table.insert(groups, group)
             end
@@ -70,6 +77,19 @@ local function refresh()
         end
         return a.change.n > b.change.n
     end)
+    -- what this character's own tooltips showed goes on top
+    if class == SL.MyClass() then
+        local seen = SL.SeenChanges()
+        local group = { key = "seen", label = "Seen in game", spells = {} }
+        for i = #seen, 1, -1 do
+            if matches(seen[i]) then
+                table.insert(group.spells, seen[i])
+            end
+        end
+        if #group.spells > 0 then
+            table.insert(groups, 1, group)
+        end
+    end
     for _, group in ipairs(groups) do
         rows:Insert({ header = group })
         -- a search opens everything
@@ -140,7 +160,7 @@ local function fillRow(row, data)
     row.picked:SetShown(change ~= nil and change == picked)
     row.icon:ClearAllPoints()
     row.icon:SetPoint("LEFT", change and 18 or 2, 0)
-    row.mark:SetShown(change ~= nil and change.n > frame.seen and SL.IsFor(change, SL.MyClass()))
+    row.mark:SetShown(change ~= nil and not change.seen and change.n > frame.seen and SL.IsFor(change, SL.MyClass()))
     if change then
         local tag, color = SL.Tag(change)
         row.icon:SetTexture(C_Spell.GetSpellTexture(change.ids[1]) or "Interface\\Icons\\INV_Misc_QuestionMark")
@@ -152,7 +172,7 @@ local function fillRow(row, data)
         local group = data.header
         row.icon:SetTexture("Interface\\Buttons\\UI-" .. (closed[group.key] and "Plus" or "Minus") .. "Button-Up")
         row.name:SetFontObject("GameFontNormal")
-        row.name:SetText(SL.Day(group.change) .. (group.change.hotfix and ", hotfix" or ""))
+        row.name:SetText(group.label)
         row.tag:SetText(#group.spells)
         row.tag:SetTextColor(GRAY_FONT_COLOR:GetRGB())
     end
@@ -165,8 +185,7 @@ local function showClass(id, change)
 end
 
 local function build()
-    frame = SL.CreateWindow("SpellLedgerFrame", 660, 496)
-    frame:SetPoint("CENTER")
+    frame = SL.CreateWindow("SpellLedgerFrame", 660, 496, "CENTER")
 
     local classes = CreateFrame("DropdownButton", nil, frame, "WowStyle1DropdownTemplate")
     frame.classes = classes

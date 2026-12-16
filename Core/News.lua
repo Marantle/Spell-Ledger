@@ -138,39 +138,57 @@ end
 
 -- the login window again, also when it's all been read
 function SL.ShowLatest()
-    SL.ShowPopup(newsAfter(firstSeen()), ("The latest %s changes"):format((UnitClass("player"))))
+    SL.ShowPopup(newsAfter(firstSeen()), SL.LatestSeen(), ("The latest %s changes"):format((UnitClass("player"))))
 end
 
 local function newsTitle(n)
     return ("%d %s %s since you last played"):format(n, UnitClass("player"), n == 1 and "change" or "changes")
 end
 
-local function tell()
+local function seenTitle(n)
+    return ("%d of your spells changed in game since you last played"):format(n)
+end
+
+-- a line in chat for "chat", and what goes in the window
+local function announce(list, how, title)
+    if #list > 0 and how == "chat" then
+        SL.Print(title(#list) .. ". Type /spellledger to see them.")
+    end
+    return how == "window" and list or {}
+end
+
+-- found is what the spellbook showed changed at this login. With "off" the
+-- news stays unread for the list.
+local function tell(found)
     local news = newsAfter(SL.Seen())
-    if #news == 0 then
+    if #news == 0 or SpellLedgerDB.login == "chat" then
         SL.MarkSeen()
-    elseif SpellLedgerDB.login == "window" then
-        SL.ShowPopup(news, newsTitle(#news))
-    elseif SpellLedgerDB.login == "chat" then
-        SL.Print(newsTitle(#news) .. ". Type /spellledger to see them.")
-        SL.MarkSeen()
+    end
+    news = announce(news, SpellLedgerDB.login, newsTitle)
+    found = announce(found, SpellLedgerDB.seenLogin, seenTitle)
+    if #news > 0 or #found > 0 then
+        SL.ShowPopup(news, found, #news > 0 and newsTitle(#news) or seenTitle(#found))
     end
 end
 
+local found
 local f = CreateFrame("Frame")
 f:RegisterEvent("PLAYER_LOGIN")
 f:SetScript("OnEvent", function(self, event)
     self:UnregisterEvent(event)
     if event == "PLAYER_REGEN_ENABLED" then
-        tell()
+        tell(found)
         return
     end
     -- the spellbook isn't in yet at login
     C_Timer.After(4, function()
-        if InCombatLockdown() then
-            self:RegisterEvent("PLAYER_REGEN_ENABLED")
-        else
-            tell()
-        end
+        SL.ScanBook(function(list)
+            found = list
+            if InCombatLockdown() then
+                self:RegisterEvent("PLAYER_REGEN_ENABLED")
+            else
+                tell(found)
+            end
+        end)
     end)
 end)

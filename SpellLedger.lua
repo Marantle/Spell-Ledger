@@ -1,9 +1,10 @@
 local ADDON, SL = ...
 
-SL.VERSION = "0.1.0"
+SL.VERSION = "0.2.0"
 
 SL.DEFAULTS = {
     login = "window",
+    seenLogin = "window",
     tooltip = true,
     minimap = true,
     minimapAngle = 220,
@@ -25,6 +26,8 @@ f:SetScript("OnEvent", function(self, _, name)
     self:UnregisterEvent("ADDON_LOADED")
     SpellLedgerDB = SpellLedgerDB or {}
     SpellLedgerCharDB = SpellLedgerCharDB or {}
+    SpellLedgerCharDB.shots = SpellLedgerCharDB.shots or {}
+    SpellLedgerCharDB.seenChanges = SpellLedgerCharDB.seenChanges or {}
     for k, v in pairs(SL.DEFAULTS) do
         if SpellLedgerDB[k] == nil then
             SpellLedgerDB[k] = v

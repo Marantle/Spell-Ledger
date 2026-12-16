@@ -1,6 +1,6 @@
 local _, SL = ...
 
--- The changes up to Forever 1.60.1.71346, the oldest first.
+-- The changes up to Forever 1.60.1.71427, the oldest first.
 -- n never changes, the addon remembers the last one a character has read.
 -- class is the class bits and ids the spells, highest rank first. lines go
 -- with the first id, and ranks holds the ones that read differently. A line
@@ -8,7 +8,7 @@ local _, SL = ...
 -- are gone, 3 for new ones and 4 for the old words with the new ones.
 
 -- stylua: ignore start
-SL.BUILD = "1.60.1.71346"
+SL.BUILD = "1.60.1.71427"
 SL.CHANGES = {
     { n = 1, day = 1793793600, build = "1.60.1.70790", class = 8, kind = "changed", name = "Aggression", rank = "", ids = { 18427 }, lines = { { 4, "Increases the damage of your Sinister Strike, Backstab, and Eviscerate abilities by 2/4/6%.", "Increases the damage of your Sinister Strike and Eviscerate abilities by 5/10/15%." }, { 0, "Talent row 4 (was 6)" } } },
     { n = 2, day = 1793793600, build = "1.60.1.70790", class = 4, kind = "changed", name = "Aimed Shot", rank = "Rank 6", ids = { 20904, 20903, 20902, 20901, 20900, 19434 }, lines = { { 1, "An aimed shot that increases ranged damage by 350 (was 166)." } }, ranks = { [20903] = { { 1, "An aimed shot that increases ranged damage by 260 (was 125)." } }, [20902] = { { 1, "An aimed shot that increases ranged damage by 185 (was 89)." } }, [20901] = { { 1, "An aimed shot that increases ranged damage by 115 (was 55)." } }, [20900] = { { 1, "An aimed shot that increases ranged damage by 70 (was 34)." } }, [19434] = { { 1, "An aimed shot that increases ranged damage by 40 (was 20)." } }, } },

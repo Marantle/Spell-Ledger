@@ -2,7 +2,7 @@
 ## Title: Spell Ledger
 ## Notes: Tells you what Forever changed on your class's spells and talents since you last played.
 ## IconTexture: Interface\Icons\INV_Misc_Book_09
-## Version: 0.1.0
+## Version: 0.2.0
 ## Author: Rothirr
 ## X-Curse-Project-ID: 1875085
 ## SavedVariables: SpellLedgerDB
@@ -11,6 +11,7 @@
 SpellLedger.lua
 Data\Changes.lua
 Core\News.lua
+Core\Seen.lua
 UI\Frame.lua
 UI\Page.lua
 UI\Window.lua

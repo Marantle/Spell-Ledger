@@ -12,13 +12,22 @@ local function addChange(tooltip, data)
     if not id or issecretvalue(id) then
         return
     end
-    local changes = SL.ChangesOf(id)
-    if not changes or done[tooltip] == id then
+    if done[tooltip] == id then
+        return
+    end
+    local changes, seen = SL.ChangesOf(id), SL.SeenOf(id)
+    if not changes and not seen then
         return
     end
     done[tooltip] = id
-    local change = changes[1]
     tooltip:AddLine(" ")
+    if seen then
+        GameTooltip_AddColoredLine(tooltip, SL.Tag(seen) .. ", seen in game " .. SL.Day(seen), NORMAL_FONT_COLOR)
+    end
+    if not changes then
+        return
+    end
+    local change = changes[1]
     local tag, tagColor = SL.Tag(change, id)
     GameTooltip_AddColoredDoubleLine(tooltip, "Changed " .. SL.Day(change), tag, NORMAL_FONT_COLOR, tagColor, false)
     for _, line in ipairs(SL.Lines(change, id)) do

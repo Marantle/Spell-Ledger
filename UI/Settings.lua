@@ -21,13 +21,27 @@ local function register(key, kind, name, apply)
     )
 end
 
-Settings.CreateDropdown(category, register("login", Settings.VarType.String, "At login"), function()
+local function loginOptions()
     local options = Settings.CreateControlTextContainer()
     options:Add("window", "Show a window")
     options:Add("chat", "Print a line in chat")
     options:Add("off", "Say nothing")
     return options:GetData()
-end, "How the addon tells you about new changes for your class. On a day with none it stays quiet.")
+end
+
+Settings.CreateDropdown(
+    category,
+    register("login", Settings.VarType.String, "At login"),
+    loginOptions,
+    "How the addon tells you about new changes for your class. On a day with none it stays quiet."
+)
+
+Settings.CreateDropdown(
+    category,
+    register("seenLogin", Settings.VarType.String, "Changes seen in game"),
+    loginOptions,
+    "How the addon tells you a spell's tooltip changed since your last login. These can show up before the list has them."
+)
 
 Settings.CreateCheckbox(
     category,
