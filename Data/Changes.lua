@@ -1,6 +1,6 @@
 local _, SL = ...
 
--- The changes up to Forever 1.60.1.71427, the oldest first.
+-- The changes up to Forever 1.60.1.71542, the oldest first.
 -- n never changes, the addon remembers the last one a character has read.
 -- class is the class bits and ids the spells, highest rank first. lines go
 -- with the first id, and ranks holds the ones that read differently. A line
@@ -8,7 +8,7 @@ local _, SL = ...
 -- are gone, 3 for new ones and 4 for the old words with the new ones.
 
 -- stylua: ignore start
-SL.BUILD = "1.60.1.71427"
+SL.BUILD = "1.60.1.71542"
 SL.CHANGES = {
     { n = 1, day = 1793793600, build = "1.60.1.70790", class = 8, kind = "changed", name = "Aggression", rank = "", ids = { 18427 }, lines = { { 4, "Increases the damage of your Sinister Strike, Backstab, and Eviscerate abilities by 2/4/6%.", "Increases the damage of your Sinister Strike and Eviscerate abilities by 5/10/15%." }, { 0, "Talent row 4 (was 6)" } } },
     { n = 2, day = 1793793600, build = "1.60.1.70790", class = 4, kind = "changed", name = "Aimed Shot", rank = "Rank 6", ids = { 20904, 20903, 20902, 20901, 20900, 19434 }, lines = { { 1, "An aimed shot that increases ranged damage by 350 (was 166)." } }, ranks = { [20903] = { { 1, "An aimed shot that increases ranged damage by 260 (was 125)." } }, [20902] = { { 1, "An aimed shot that increases ranged damage by 185 (was 89)." } }, [20901] = { { 1, "An aimed shot that increases ranged damage by 115 (was 55)." } }, [20900] = { { 1, "An aimed shot that increases ranged damage by 70 (was 34)." } }, [19434] = { { 1, "An aimed shot that increases ranged damage by 40 (was 20)." } }, } },
@@ -199,5 +199,9 @@ SL.CHANGES = {
     { n = 187, day = 1797336000, build = "1.60.1.71427", hotfix = true, class = 64, kind = "changed", name = "Riptide", rank = "Rank 3", ids = { 1239243, 1239242, 408521 }, lines = { { 1, "Heals a friendly target for 805 over 15 sec, and increases the effectiveness of your Chain Heal casts directly on that target by 50% (was 25%)." }, { 1, "Spell power scaling 20% (was 10%)" }, { 1, "Cooldown 8 sec (was 12 sec)" } }, ranks = { [1239242] = { { 1, "Heals a friendly target for 575 over 15 sec, and increases the effectiveness of your Chain Heal casts directly on that target by 50% (was 25%)." }, { 1, "Spell power scaling 20% (was 10%)" }, { 1, "Cooldown 8 sec (was 12 sec)" } }, [408521] = { { 1, "Heals a friendly target for 445 over 15 sec, and increases the effectiveness of your Chain Heal casts directly on that target by 50% (was 25%)." }, { 1, "Spell power scaling 20% (was 10%)" }, { 1, "Cooldown 8 sec (was 12 sec)" } }, } },
     { n = 188, day = 1797336000, build = "1.60.1.71427", hotfix = true, class = 16, kind = "changed", name = "Soul Warding", rank = "", ids = { 402000 }, lines = { { 1, "Reduces the cooldown on your Power Word: Shield spell by 4 sec and reduces its mana cost by 60% (was 15%)." } } },
     { n = 189, day = 1797336000, build = "1.60.1.71427", hotfix = true, class = 1, kind = "changed", name = "Spearing Strike", rank = "", ids = { 1310222 }, lines = { { 4, "A brutal attack that deals 75% weapon damage. Deals an additional 75% weapon damage against Giants, Dragonkin, and mounted targets.", "A brutal attack that generates 15 Rage and deals 75% weapon damage. Deals an additional 75% weapon damage against Giants, Dragonkin, mounted targets, and targets with an active Physical damage Absorb effect." }, { 1, "Cooldown 15 sec (was 20 sec)" }, { 1, "Cost none (was 15 rage)" } } },
+    { n = 190, day = 1797595200, build = "1.60.1.71542", class = 2, kind = "changed", name = "Illumination", rank = "", ids = { 20210 }, lines = { { 0, "After getting a critical effect from your Flash of Light, Holy Light, Light's Vigil, or Holy Shock heal spell you have a 20/40/60/80/100% chance to gain Mana equal to 70% (was 50%) of the base cost of the spell." } } },
+    { n = 191, day = 1797595200, build = "1.60.1.71542", class = 1, kind = "changed", name = "Iron Will", rank = "", ids = { 12962 }, lines = { { 0, "Reduces the duration of Stun and Fear effects inflicted on you by 5/10/15% (was 3/6/9/12/15%)." }, { 0, "3 ranks (was 5)" } } },
+    { n = 192, day = 1797595200, build = "1.60.1.71542", class = 64, kind = "changed", name = "Purification", rank = "", ids = { 16178 }, lines = { { 0, "Increases the effectiveness of your healing spells by 2/4/6/8/10% and reduces the cast time of Healing Wave and Chain Heal by 0.1/0.2/0.3/0.4/0.5 (was 0.5) sec." } } },
+    { n = 193, day = 1797595200, build = "1.60.1.71542", class = 64, kind = "changed", name = "Tidal Focus", rank = "", ids = { 16179 }, lines = { { 1, "Reduces the Mana cost of your healing spells by 2/4/6/8/10% (was 1/2/3/4/5%) and improves your chance to hit by 1/2/3/4/5%." } } },
 }
 -- stylua: ignore end
