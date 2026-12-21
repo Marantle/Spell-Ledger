@@ -203,5 +203,6 @@ SL.CHANGES = {
     { n = 191, day = 1797595200, build = "1.60.1.71542", class = 1, kind = "changed", name = "Iron Will", rank = "", ids = { 12962 }, lines = { { 0, "Reduces the duration of Stun and Fear effects inflicted on you by 5/10/15% (was 3/6/9/12/15%)." }, { 0, "3 ranks (was 5)" } } },
     { n = 192, day = 1797595200, build = "1.60.1.71542", class = 64, kind = "changed", name = "Purification", rank = "", ids = { 16178 }, lines = { { 0, "Increases the effectiveness of your healing spells by 2/4/6/8/10% and reduces the cast time of Healing Wave and Chain Heal by 0.1/0.2/0.3/0.4/0.5 (was 0.5) sec." } } },
     { n = 193, day = 1797595200, build = "1.60.1.71542", class = 64, kind = "changed", name = "Tidal Focus", rank = "", ids = { 16179 }, lines = { { 1, "Reduces the Mana cost of your healing spells by 2/4/6/8/10% (was 1/2/3/4/5%) and improves your chance to hit by 1/2/3/4/5%." } } },
+    { n = 194, day = 1797854400, build = "1.60.1.71542", hotfix = true, class = 1, kind = "changed", name = "Bastion", rank = "", ids = { 16538 }, lines = { { 4, "Increases all damage you deal by 2/4/6/8/10% while a shield is equipped.", "Increases all Physical damage you deal by 2/4/6/8/10% while a shield is equipped." } } },
 }
 -- stylua: ignore end

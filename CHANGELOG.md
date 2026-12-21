@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.3
+- Hotfixes on Forever build 1.60.1.71542 changed 1 spells and talents (Warrior 1).
+
 ## 0.2.2
 - Forever build 1.60.1.71542 changed 4 spells and talents (Warrior 1, Paladin 1, Shaman 2).
 
