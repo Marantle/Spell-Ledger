@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.4
+- Hotfixes on Forever build 1.60.1.71542 changed 7 spells and talents (Mage 7).
+
 ## 0.2.3
 - Hotfixes on Forever build 1.60.1.71542 changed 1 spells and talents (Warrior 1).
 

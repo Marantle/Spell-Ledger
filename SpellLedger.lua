@@ -1,6 +1,6 @@
 local ADDON, SL = ...
 
-SL.VERSION = "0.2.3"
+SL.VERSION = "0.2.4"
 
 SL.DEFAULTS = {
     login = "window",
