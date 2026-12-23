@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.5
+- Forever build 1.60.1.71619 changed 6 spells and talents (Mage 6).
+
 ## 0.2.4
 - Hotfixes on Forever build 1.60.1.71542 changed 7 spells and talents (Mage 7).
 
